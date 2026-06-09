@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>KBC Login</title>
+    <link rel="stylesheet" href="CSS/login.css">
+</head>
+<body>
+
+<div class="login-box">
+
+    <h1>Kakaraparti Bhavanarayana College</h1>
+
+    <h3>Student Login</h3>
+
+        <label for="personChoice">Choose student:</label>
+        <select id="personChoice" onchange="setPerson()">
+         <option value="">-- Select student --</option>
+         <option data-name="Shaik Tabarak" data-admission="k2247310" data-phone="7036068560" data-course="B.Sc Computer Science" data-year="2nd Year" data-semester="4" data-academic="2025-26" data-pic="images/student.png">Shaik Tabarak</option>
+        </select>
+
+        <input type="text"
+            id="admission"
+            placeholder="Admission Number">
+
+        <input type="password"
+            id="phone"
+            placeholder="Phone Number">
+
+    <button onclick="login()">
+        Login
+    </button>
+
+</div>
+
+<script src="js/login.js"></script>
+
+</body>
+</html>

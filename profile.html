@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student ID Card</title>
+    <link rel="stylesheet" href="CSS/profile.css">
+</head>
+<body>
+
+<div class="id-card">
+
+    <div class="header">
+
+        <img src="images/college_logo.png"
+             class="logo">
+
+        <h2>Kakaraparti Bhavanarayana College</h2>
+
+        <p>Student Identity Card</p>
+
+    </div>
+
+    <div class="student-photo">
+
+        <img id="studentPhoto" src="images/student.png">
+
+    </div>
+
+    <div class="details">
+
+        <p><b>Name:</b> <span id="studentName">Shaik Tabarak</span></p>
+
+        <p><b>Admission No:</b> <span id="studentAdmission">23KBC001</span></p>
+
+        <p><b>Phone:</b> <span id="studentPhone">9876543210</span></p>
+
+        <p><b>Course:</b> <span id="studentCourse">B.Sc Computer Science</span></p>
+
+        <p><b>Year:</b> <span id="studentYear">2nd Year</span></p>
+
+        <p><b>Semester:</b> <span id="studentSemester">4</span></p>
+
+        <p><b>Academic Year:</b> <span id="studentAcademic">2025-26</span></p>
+
+    </div>
+
+    <div class="footer">
+
+        <a href="dashboard.html">
+            <button>Back to Dashboard</button>
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+    // Load selected student from localStorage (set by login)
+    (function(){
+        try{
+            let sel = localStorage.getItem('selectedStudent');
+            if(!sel) return;
+            let s = JSON.parse(sel);
+            if(s.pic) document.getElementById('studentPhoto').src = s.pic;
+            if(s.name) document.getElementById('studentName').textContent = s.name;
+            if(s.admission) document.getElementById('studentAdmission').textContent = s.admission;
+            if(s.phone) document.getElementById('studentPhone').textContent = s.phone;
+            if(s.course) document.getElementById('studentCourse').textContent = s.course;
+            if(s.year) document.getElementById('studentYear').textContent = s.year;
+            if(s.semester) document.getElementById('studentSemester').textContent = s.semester;
+            if(s.academic) document.getElementById('studentAcademic').textContent = s.academic;
+        }catch(e){
+            console.error('Could not load selected student', e);
+        }
+    })();
+</script>
+
+</body>
+</html>
